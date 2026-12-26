@@ -1,17 +1,19 @@
 [app]
-title = JH Smart Clicker
+title = JH Smart Bot
 package.name = jhclicker
 package.domain = org.bot
 source.dir = .
-source.include_exts = py,png,jpg,kv,atlas
-version = 0.1
-requirements = python3,kivy
-orientation = portrait
+source.include_exts = py,png,jpg,kv,atlas,xml,java
+version = 1.0
+requirements = python3,kivy,pyjnius
+orientation = landscape
 fullscreen = 0
-android.permissions = INTERNET,SYSTEM_ALERT_WINDOW
+android.permissions = INTERNET,SYSTEM_ALERT_WINDOW,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION
 android.archs = arm64-v8a
 android.api = 33
-android.minapi = 21
+android.minapi = 24
+android.add_src = src
+android.add_resources = res
 
 [buildozer]
 log_level = 2
