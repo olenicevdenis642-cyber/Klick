@@ -12,6 +12,8 @@ android.permissions = INTERNET,SYSTEM_ALERT_WINDOW,FOREGROUND_SERVICE,FOREGROUND
 android.archs = arm64-v8a
 android.api = 33
 android.minapi = 24
+android.build_tools = 33.0.2
+android.accept_sdk_license = True
 android.add_src = src
 android.add_resources = res
 
