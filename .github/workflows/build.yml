@@ -40,7 +40,7 @@ jobs:
           ANDROID_SDK_ROOT: ""
           ANDROID_HOME: ""
           GRADLE_OPTS: "-Xmx2048m -Dorg.gradle.daemon=false"
-        run: buildozer -v android debug > build.log 2>&1 || { tail -n 60 build.log; exit 1; }
+        run: buildozer -v android debug > build.log 2>&1 || { grep -i -E "error:|failed|exception|traceback|aidl|javac" build.log | tail -n 50; exit 1; }
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
