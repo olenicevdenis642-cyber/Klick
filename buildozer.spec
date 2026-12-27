@@ -18,6 +18,7 @@ android.ndk_path = ~/.buildozer/android/platform/android-sdk/ndk/25.2.9519653
 android.accept_sdk_license = True
 android.add_src = src
 android.add_resources = res
+p4a.hook = p4a_hook.py
 
 [buildozer]
 log_level = 2
