@@ -17,7 +17,6 @@ android.sdk_path = ~/.buildozer/android/platform/android-sdk
 android.ndk_path = ~/.buildozer/android/platform/android-sdk/ndk/25.2.9519653
 android.accept_sdk_license = True
 android.add_src = src
-android.add_resources = res
 p4a.branch = release-2024.01.21
 p4a.hook = p4a_hook.py
 

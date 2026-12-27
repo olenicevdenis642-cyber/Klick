@@ -4,7 +4,7 @@ def before_apk_build(toolchain):
     try:
         res_xml = os.path.join(toolchain.dist_dir, 'src', 'main', 'res', 'xml')
         os.makedirs(res_xml, exist_ok=True)
-        ns = "http://android.com" + "/apk/res/android"
+        ns = "http://android.com"
         with open(os.path.join(res_xml, 'accessibility_service_config.xml'), 'w', encoding='utf-8') as f:
             f.write(f'''<?xml version="1.0" encoding="utf-8"?>
 <accessibility-service xmlns:android="{ns}"
