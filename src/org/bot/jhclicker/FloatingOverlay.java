@@ -107,39 +107,48 @@ public class FloatingOverlay {
         saveBtn.setText("ПРИМЕНИТЬ");
         saveBtn.setTextColor(Color.WHITE);
         saveBtn.setBackground(createRoundBg(Color.parseColor("#3B82F6"), 0, 10));
-        saveBtn.setOnClickListener(v -> {
-            try {
-                maxLoops = Integer.parseInt(loopsEdit.getText().toString());
-                troopsCount = Integer.parseInt(troopsEdit.getText().toString());
-                clickDelay = Float.parseFloat(speedEdit.getText().toString());
-            } catch (Exception ignored) {}
-            settingsPanel.setVisibility(View.GONE);
-            params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
-            wm.updateViewLayout(rootLayout, params);
+        saveBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    maxLoops = Integer.parseInt(loopsEdit.getText().toString());
+                    troopsCount = Integer.parseInt(troopsEdit.getText().toString());
+                    clickDelay = Float.parseFloat(speedEdit.getText().toString());
+                } catch (Exception ignored) {}
+                settingsPanel.setVisibility(View.GONE);
+                params.flags = WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+                wm.updateViewLayout(rootLayout, params);
+            }
         });
         settingsPanel.addView(saveBtn);
         rootLayout.addView(settingsPanel);
 
-        gearBtn.setOnClickListener(v -> {
-            settingsPanel.setVisibility(settingsPanel.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
-            params.flags = (settingsPanel.getVisibility() == View.VISIBLE)
-                    ? WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
-            wm.updateViewLayout(rootLayout, params);
+        gearBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                settingsPanel.setVisibility(settingsPanel.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
+                params.flags = (settingsPanel.getVisibility() == View.VISIBLE)
+                        ? WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL : WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;
+                wm.updateViewLayout(rootLayout, params);
+            }
         });
 
-        toggleBtn.setOnClickListener(v -> {
-            isRunning = !isRunning;
-            if (isRunning) {
-                startTimeMs = System.currentTimeMillis();
-                currentLoop = 0;
-                toggleBtn.setText("СТОП");
-                toggleBtn.setBackground(createRoundBg(Color.parseColor("#EF4444"), 0, 10));
-                statusDot.setTextColor(Color.parseColor("#10B981"));
-                startTimer();
-            } else {
-                toggleBtn.setText("СТАРТ");
-                toggleBtn.setBackground(createRoundBg(Color.parseColor("#10B981"), 0, 10));
-                statusDot.setTextColor(Color.parseColor("#EF4444"));
+        toggleBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                isRunning = !isRunning;
+                if (isRunning) {
+                    startTimeMs = System.currentTimeMillis();
+                    currentLoop = 0;
+                    toggleBtn.setText("СТОП");
+                    toggleBtn.setBackground(createRoundBg(Color.parseColor("#EF4444"), 0, 10));
+                    statusDot.setTextColor(Color.parseColor("#10B981"));
+                    startTimer();
+                } else {
+                    toggleBtn.setText("СТАРТ");
+                    toggleBtn.setBackground(createRoundBg(Color.parseColor("#10B981"), 0, 10));
+                    statusDot.setTextColor(Color.parseColor("#EF4444"));
+                }
             }
         });
 
@@ -174,9 +183,12 @@ public class FloatingOverlay {
     }
 
     public static void stopFromBot() {
-        handler.post(() -> {
-            isRunning = false;
-            if (toggleBtn != null) { toggleBtn.setText("СТАРТ"); toggleBtn.setBackground(createRoundBg(Color.parseColor("#10B981"), 0, 10)); }
+        handler.post(new Runnable() {
+            @Override
+            public void run() {
+                isRunning = false;
+                if (toggleBtn != null) { toggleBtn.setText("СТАРТ"); toggleBtn.setBackground(createRoundBg(Color.parseColor("#10B981"), 0, 10)); }
+            }
         });
     }
 }
