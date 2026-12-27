@@ -5,7 +5,7 @@ package.domain = org.bot
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,xml,java
 version = 1.0
-requirements = python3,kivy,pyjnius
+requirements = python3==3.11.5,kivy==2.3.0,pyjnius
 orientation = landscape
 fullscreen = 0
 android.permissions = INTERNET,SYSTEM_ALERT_WINDOW,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION
