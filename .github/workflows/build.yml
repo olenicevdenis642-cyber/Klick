@@ -39,7 +39,8 @@ jobs:
         env:
           ANDROID_SDK_ROOT: ""
           ANDROID_HOME: ""
-        run: yes | buildozer android debug
+          GRADLE_OPTS: "-Xmx2048m -Dorg.gradle.daemon=false"
+        run: buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
