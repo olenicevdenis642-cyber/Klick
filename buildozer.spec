@@ -5,7 +5,7 @@ package.domain = org.bot
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,xml,java
 version = 1.0
-requirements = python3==3.11.5,kivy==2.3.0,pyjnius
+requirements = python3,kivy,pyjnius
 orientation = landscape
 fullscreen = 0
 android.permissions = INTERNET,SYSTEM_ALERT_WINDOW,FOREGROUND_SERVICE,FOREGROUND_SERVICE_MEDIA_PROJECTION
@@ -18,6 +18,7 @@ android.ndk_path = ~/.buildozer/android/platform/android-sdk/ndk/25.2.9519653
 android.accept_sdk_license = True
 android.add_src = src
 android.add_resources = res
+p4a.branch = release-2024.01.21
 p4a.hook = p4a_hook.py
 
 [buildozer]
