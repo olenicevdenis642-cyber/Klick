@@ -15,18 +15,25 @@ public class AutoClickService extends AccessibilityService {
     }
 
     @Override
-    public void onAccessibilityEvent(AccessibilityEvent event) {}
+    public void onAccessibilityEvent(AccessibilityEvent event) {
+    }
 
     @Override
     public void onInterrupt() {
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
         instance = null;
     }
 
-    public static void performClick(float x, float y) {
+    public static void performClick(float x, float y, int durationMs) {
         if (instance == null) return;
         Path path = new Path();
         path.moveTo(x, y);
-        GestureDescription.StrokeDescription stroke = new GestureDescription.StrokeDescription(path, 0, 45);
+        GestureDescription.StrokeDescription stroke =
+                new GestureDescription.StrokeDescription(path, 0, Math.max(durationMs, 10));
         GestureDescription.Builder builder = new GestureDescription.Builder();
         builder.addStroke(stroke);
         instance.dispatchGesture(builder.build(), null, null);
@@ -37,7 +44,8 @@ public class AutoClickService extends AccessibilityService {
         Path path = new Path();
         path.moveTo(x1, y1);
         path.lineTo(x2, y2);
-        GestureDescription.StrokeDescription stroke = new GestureDescription.StrokeDescription(path, 0, durationMs);
+        GestureDescription.StrokeDescription stroke =
+                new GestureDescription.StrokeDescription(path, 0, Math.max(durationMs, 50));
         GestureDescription.Builder builder = new GestureDescription.Builder();
         builder.addStroke(stroke);
         instance.dispatchGesture(builder.build(), null, null);

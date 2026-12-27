@@ -8,7 +8,7 @@ def before_apk_build(toolchain):
         with open(os.path.join(res_xml, 'accessibility_service_config.xml'), 'w', encoding='utf-8') as f:
             f.write(f'''<?xml version="1.0" encoding="utf-8"?>
 <accessibility-service xmlns:android="{ns}"
-    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityEventTypes="typeAllMask"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:canPerformGestures="true"
     android:notificationTimeout="100" />
@@ -21,6 +21,7 @@ def before_apk_build(toolchain):
             svc = '''
         <service
             android:name="org.bot.jhclicker.AutoClickService"
+            android:label="JH Smart Bot"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             android:exported="true">
             <intent-filter>
